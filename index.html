@@ -3,51 +3,73 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Imron | Logic Console Pro</title>
+    <title>Imron | Motion Logic</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap");
 
       body {
-        background-color: #1a1a1a;
-        background-image: radial-gradient(
-          circle at center,
-          #252525 0%,
-          #121212 100%
-        );
+        background: #0f0f0f;
+        background-image:
+          radial-gradient(
+            at 0% 0%,
+            rgba(0, 122, 255, 0.15) 0px,
+            transparent 50%
+          ),
+          radial-gradient(
+            at 100% 100%,
+            rgba(175, 82, 222, 0.15) 0px,
+            transparent 50%
+          );
         font-family:
           "Inter",
           -apple-system,
           sans-serif;
         height: 100vh;
-        margin: 0;
         display: flex;
         align-items: center;
         justify-content: center;
         color: #ffffff;
+        overflow: hidden;
       }
 
-      /* macOS Window Glass */
+      /* macOS Window - Kengaytirilgan animatsiya bilan */
       .mac-window {
-        background: rgba(35, 35, 35, 0.7);
-        backdrop-filter: blur(30px) saturate(150%);
-        -webkit-backdrop-filter: blur(30px) saturate(150%);
-        border: 0.5px solid rgba(255, 255, 255, 0.1);
-        border-radius: 22px;
-        width: 580px;
-        padding: 40px;
-        box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+        background: rgba(30, 30, 30, 0.7);
+        backdrop-filter: blur(40px) saturate(180%);
+        -webkit-backdrop-filter: blur(40px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        width: 600px;
+        padding: 45px;
+        box-shadow: 0 60px 120px rgba(0, 0, 0, 0.7);
+        animation: windowEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      @keyframes windowEnter {
+        from {
+          opacity: 0;
+          transform: scale(0.9) translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
       }
 
       .dots {
         display: flex;
         gap: 8px;
-        margin-bottom: 30px;
+        margin-bottom: 35px;
       }
       .dot {
         width: 12px;
         height: 12px;
         border-radius: 50%;
+        transition: 0.3s;
+      }
+      .dot:hover {
+        transform: scale(1.2);
       }
       .close {
         background: #ff5f57;
@@ -59,61 +81,84 @@
         background: #28c840;
       }
 
+      /* Input - Fokus animatsiyasi */
       .mac-input {
-        background: rgba(0, 0, 0, 0.25);
+        background: rgba(0, 0, 0, 0.3);
         border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 12px;
-        padding: 16px 20px;
+        border-radius: 14px;
+        padding: 18px 24px;
         width: 100%;
-        font-size: 18px;
+        font-size: 19px;
         color: #fff;
         outline: none;
-        transition: 0.2s;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       }
 
       .mac-input:focus {
         border-color: #007aff;
-        background: rgba(0, 0, 0, 0.35);
-        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.3);
+        background: rgba(0, 0, 0, 0.45);
+        box-shadow: 0 0 25px rgba(0, 122, 255, 0.2);
+        transform: translateY(-2px);
       }
 
+      /* Button - Pulsatsiya va Hover */
       .mac-button {
         background: #007aff;
         color: #fff;
-        padding: 14px;
-        border-radius: 12px;
+        padding: 16px;
+        border-radius: 14px;
         font-weight: 600;
         width: 100%;
         margin-top: 25px;
-        transition: 0.2s;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
       }
 
       .mac-button:hover {
-        background: #0063cc;
+        background: #006ce5;
+        box-shadow: 0 10px 25px rgba(0, 122, 255, 0.3);
       }
+
       .mac-button:active {
-        transform: scale(0.98);
+        transform: scale(0.96);
       }
 
+      /* Natija - "Bounce" va "Fade" animatsiyasi */
       .result-node {
-        background: rgba(255, 255, 255, 0.08);
-        border: 0.5px solid rgba(255, 255, 255, 0.1);
-        padding: 12px 24px;
-        border-radius: 10px;
-        font-size: 20px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px 28px;
+        border-radius: 12px;
+        font-size: 22px;
         font-weight: 600;
-        animation: slideUp 0.4s ease-out forwards;
+        opacity: 0;
+        animation: springNode 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
       }
 
-      @keyframes slideUp {
+      @keyframes springNode {
         from {
           opacity: 0;
-          transform: translateY(10px);
+          transform: scale(0.5) translateY(20px);
+          filter: blur(10px);
         }
         to {
           opacity: 1;
-          transform: translateY(0);
+          transform: scale(1) translateY(0);
+          filter: blur(0);
         }
+      }
+
+      /* Background Loader animatsiyasi */
+      .loader-line {
+        height: 2px;
+        width: 0%;
+        background: #007aff;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        transition: width 0.4s ease;
+        box-shadow: 0 0 10px #007aff;
       }
     </style>
   </head>
@@ -125,31 +170,32 @@
         <div class="dot max"></div>
       </div>
 
-      <h2 class="text-2xl font-semibold mb-1">Logic Studio Pro</h2>
-      <p class="text-xs text-white/30 mb-8 uppercase tracking-widest">
-        Console & UI Integrated
+      <h2 class="text-2xl font-semibold mb-1">Motion Logic Pro</h2>
+      <p class="text-xs text-white/30 mb-10 tracking-widest uppercase">
+        Smooth Processing Engine
       </p>
 
-      <div class="space-y-6">
+      <div class="space-y-6 relative">
         <input
           type="text"
           id="userInput"
           class="mac-input"
-          placeholder="10, 22, 5, 80..."
+          placeholder="Sonlarni kiriting: 12, 40, 5, 100..."
         />
         <button onclick="runTransformation()" class="mac-button">
-          Process Data
+          Process Dataset
         </button>
+        <div id="loader" class="loader-line"></div>
       </div>
 
       <div
         id="outputArea"
-        class="mt-10 flex flex-wrap gap-4 justify-center text-sm"
+        class="mt-12 flex flex-wrap gap-4 justify-center"
       ></div>
     </div>
 
     <script>
-      // 1. Sening mantiqiy funksiyang
+      // Sening JS funksiyang
       function processArray(numbers) {
         let result = [];
         for (let i = 0; i < numbers.length; i++) {
@@ -158,50 +204,53 @@
           }
         }
 
-        // CONSOLE-ga chiqarish (Professional debug uslubi)
+        // Console-ga chiqarish
         console.log(
-          "%c--- YANGI NATIJA ---",
+          "%c[Imron Logic] Processing completed:",
           "color: #007aff; font-weight: bold;",
         );
-        console.log("Kiritilgan:", numbers);
-        console.log("Natija (Juft/2):", result);
+        console.log("Input:", numbers);
+        console.log("Output:", result);
 
         return result;
       }
 
-      // 2. UI bilan ishlash
       function runTransformation() {
         const inputVal = document.getElementById("userInput").value;
         if (!inputVal) return;
 
-        const rawData = inputVal
-          .split(",")
-          .map((n) => parseInt(n.trim()))
-          .filter((n) => !isNaN(n));
+        const loader = document.getElementById("loader");
+        loader.style.width = "100%";
 
-        const finalResult = processArray(rawData);
+        setTimeout(() => {
+          const rawData = inputVal
+            .split(",")
+            .map((n) => parseInt(n.trim()))
+            .filter((n) => !isNaN(n));
 
-        const container = document.getElementById("outputArea");
-        container.innerHTML = "";
+          const finalResult = processArray(rawData);
+          const container = document.getElementById("outputArea");
 
-        if (finalResult.length === 0) {
-          container.innerHTML =
-            '<span class="text-white/20 italic text-xs">No even numbers found.</span>';
-          return;
-        }
+          container.innerHTML = "";
+          loader.style.width = "0%";
 
-        finalResult.forEach((num, index) => {
-          setTimeout(() => {
-            const el = document.createElement("div");
-            el.className = "result-node";
-            el.innerText = num;
-            container.appendChild(el);
-          }, index * 100);
-        });
+          if (finalResult.length === 0) {
+            container.innerHTML =
+              '<span class="text-white/20 italic text-xs animate-pulse">No even numbers found.</span>';
+            return;
+          }
+
+          // Har bir natija uchun alohida animatsiya vaqti
+          finalResult.forEach((num, index) => {
+            setTimeout(() => {
+              const el = document.createElement("div");
+              el.className = "result-node";
+              el.innerText = num;
+              container.appendChild(el);
+            }, index * 100);
+          });
+        }, 400); // Kichik delay animatsiya silliq chiqishi uchun
       }
-
-      // MacBook-da Console-ni ochish bo'yicha eslatma:
-      console.log("%c💡 hello ", "color: #28c840;");
     </script>
   </body>
 </html>

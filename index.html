@@ -3,174 +3,205 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Premium Logic Processor</title>
+    <title>Imron | Logic Console Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
     <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap");
+
       body {
-        background-color: #050505;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        color: white;
+        background-color: #1a1a1a;
+        background-image: radial-gradient(
+          circle at center,
+          #252525 0%,
+          #121212 100%
+        );
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        height: 100vh;
+        margin: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 100vh;
-        margin: 0;
-        overflow: hidden;
+        color: #ffffff;
       }
 
-      /* Orqa fondagi harakatlanuvchi nur */
-      .blob {
-        position: absolute;
-        width: 500px;
-        height: 500px;
-        background: linear-gradient(
-          180deg,
-          rgba(37, 99, 235, 0.2) 0%,
-          rgba(168, 85, 247, 0.2) 100%
-        );
-        filter: blur(80px);
+      /* macOS Window Glass */
+      .mac-window {
+        background: rgba(35, 35, 35, 0.7);
+        backdrop-filter: blur(30px) saturate(150%);
+        -webkit-backdrop-filter: blur(30px) saturate(150%);
+        border: 0.5px solid rgba(255, 255, 255, 0.1);
+        border-radius: 22px;
+        width: 580px;
+        padding: 40px;
+        box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+      }
+
+      .dots {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 30px;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
         border-radius: 50%;
-        z-index: -1;
-        animation: move 20s infinite alternate;
+      }
+      .close {
+        background: #ff5f57;
+      }
+      .min {
+        background: #febc2e;
+      }
+      .max {
+        background: #28c840;
       }
 
-      @keyframes move {
+      .mac-input {
+        background: rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        padding: 16px 20px;
+        width: 100%;
+        font-size: 18px;
+        color: #fff;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      .mac-input:focus {
+        border-color: #007aff;
+        background: rgba(0, 0, 0, 0.35);
+        box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.3);
+      }
+
+      .mac-button {
+        background: #007aff;
+        color: #fff;
+        padding: 14px;
+        border-radius: 12px;
+        font-weight: 600;
+        width: 100%;
+        margin-top: 25px;
+        transition: 0.2s;
+      }
+
+      .mac-button:hover {
+        background: #0063cc;
+      }
+      .mac-button:active {
+        transform: scale(0.98);
+      }
+
+      .result-node {
+        background: rgba(255, 255, 255, 0.08);
+        border: 0.5px solid rgba(255, 255, 255, 0.1);
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: 600;
+        animation: slideUp 0.4s ease-out forwards;
+      }
+
+      @keyframes slideUp {
         from {
-          transform: translate(-10%, -10%);
+          opacity: 0;
+          transform: translateY(10px);
         }
         to {
-          transform: translate(10%, 10%);
+          opacity: 1;
+          transform: translateY(0);
         }
-      }
-
-      .glass-card {
-        background: rgba(255, 255, 255, 0.03);
-        backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      }
-
-      .input-gradient {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        transition: all 0.3s ease;
-      }
-
-      .input-gradient:focus {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: #3b82f6;
-        box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
-      }
-
-      .btn-glow:hover {
-        box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-        transform: translateY(-2px);
       }
     </style>
   </head>
   <body>
-    <div class="blob"></div>
-
-    <div
-      class="glass-card p-10 rounded-[2.5rem] w-full max-w-lg mx-4 transition-all"
-    >
-      <div class="mb-8">
-        <div
-          class="h-12 w-12 bg-blue-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20"
-        >
-          <svg
-            class="w-6 h-6 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M13 10V3L4 14h7v7l9-11h-7z"
-            ></path>
-          </svg>
-        </div>
-        <h1 class="text-3xl font-bold tracking-tight mb-2 text-white/90">
-          Smart Logic
-        </h1>
-        <p class="text-gray-400 font-light">
-          Array ichidagi juft sonlarni saralash va transformatsiya qilish
-          tizimi.
-        </p>
+    <div class="mac-window">
+      <div class="dots">
+        <div class="dot close"></div>
+        <div class="dot min"></div>
+        <div class="dot max"></div>
       </div>
+
+      <h2 class="text-2xl font-semibold mb-1">Logic Studio Pro</h2>
+      <p class="text-xs text-white/30 mb-8 uppercase tracking-widest">
+        Console & UI Integrated
+      </p>
 
       <div class="space-y-6">
-        <div>
-          <label
-            class="block text-xs font-medium text-gray-500 uppercase tracking-[0.2em] mb-2 ml-1"
-            >Kiritish maydoni</label
-          >
-          <input
-            type="text"
-            id="nums"
-            class="input-gradient w-full px-5 py-4 rounded-2xl text-white outline-none placeholder:text-gray-600"
-            placeholder="10, 24, 33, 48..."
-          />
-        </div>
-
-        <button
-          onclick="calculate()"
-          class="btn-glow w-full bg-blue-600 hover:bg-blue-500 text-white py-4 rounded-2xl font-semibold transition-all active:scale-[0.98]"
-        >
-          Ma'lumotni qayta ishlash
+        <input
+          type="text"
+          id="userInput"
+          class="mac-input"
+          placeholder="10, 22, 5, 80..."
+        />
+        <button onclick="runTransformation()" class="mac-button">
+          Process Data
         </button>
-
-        <div
-          id="resultWrapper"
-          class="opacity-0 translate-y-4 transition-all duration-500 mt-8 p-6 rounded-3xl bg-white/5 border border-white/5"
-        >
-          <p
-            class="text-[10px] font-bold text-blue-400 uppercase tracking-widest mb-2"
-          >
-            Ishlov berilgan natija
-          </p>
-          <div
-            id="res"
-            class="text-2xl font-light tracking-wider text-white"
-          ></div>
-        </div>
       </div>
+
+      <div
+        id="outputArea"
+        class="mt-10 flex flex-wrap gap-4 justify-center text-sm"
+      ></div>
     </div>
 
     <script>
-      function calculate() {
-        const input = document.getElementById("nums").value;
-        if (!input) return;
+      // 1. Sening mantiqiy funksiyang
+      function processArray(numbers) {
+        let result = [];
+        for (let i = 0; i < numbers.length; i++) {
+          if (numbers[i] % 2 === 0) {
+            result.push(numbers[i] / 2);
+          }
+        }
 
-        const numbers = input
+        // CONSOLE-ga chiqarish (Professional debug uslubi)
+        console.log(
+          "%c--- YANGI NATIJA ---",
+          "color: #007aff; font-weight: bold;",
+        );
+        console.log("Kiritilgan:", numbers);
+        console.log("Natija (Juft/2):", result);
+
+        return result;
+      }
+
+      // 2. UI bilan ishlash
+      function runTransformation() {
+        const inputVal = document.getElementById("userInput").value;
+        if (!inputVal) return;
+
+        const rawData = inputVal
           .split(",")
           .map((n) => parseInt(n.trim()))
           .filter((n) => !isNaN(n));
 
-        // Asosiy funksiya
-        const process = (arr) => {
-          let out = [];
-          for (let x of arr) {
-            if (x % 2 === 0) out.push(x / 2);
-          }
-          return out;
-        };
+        const finalResult = processArray(rawData);
 
-        const final = process(numbers);
-        const wrapper = document.getElementById("resultWrapper");
-        const resDiv = document.getElementById("res");
+        const container = document.getElementById("outputArea");
+        container.innerHTML = "";
 
-        wrapper.style.opacity = "1";
-        wrapper.style.transform = "translateY(0)";
-        resDiv.innerText =
-          final.length > 0 ? final.join("  •  ") : "Juft sonlar topilmadi";
+        if (finalResult.length === 0) {
+          container.innerHTML =
+            '<span class="text-white/20 italic text-xs">No even numbers found.</span>';
+          return;
+        }
+
+        finalResult.forEach((num, index) => {
+          setTimeout(() => {
+            const el = document.createElement("div");
+            el.className = "result-node";
+            el.innerText = num;
+            container.appendChild(el);
+          }, index * 100);
+        });
       }
+
+      // MacBook-da Console-ni ochish bo'yicha eslatma:
+      console.log("%c💡 hello ", "color: #28c840;");
     </script>
   </body>
 </html>

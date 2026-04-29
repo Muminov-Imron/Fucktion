@@ -3,254 +3,148 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Imron | Motion Logic</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Sharhlar</title>
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap");
-
       body {
-        background: #0f0f0f;
-        background-image:
-          radial-gradient(
-            at 0% 0%,
-            rgba(0, 122, 255, 0.15) 0px,
-            transparent 50%
-          ),
-          radial-gradient(
-            at 100% 100%,
-            rgba(175, 82, 222, 0.15) 0px,
-            transparent 50%
-          );
-        font-family:
-          "Inter",
-          -apple-system,
-          sans-serif;
-        height: 100vh;
+        background-color: #0d1117;
+        color: #c9d1d9;
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .header h1 {
+        color: #58a6ff;
+        font-size: 2.5rem;
+      }
+
+      .comments-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      .comment-card {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 10px;
+        padding: 20px;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+
+      .comment-card:hover {
+        transform: translateY(-5px);
+        border-color: #58a6ff;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #21262d;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
-        overflow: hidden;
+        font-weight: bold;
+        color: #58a6ff;
+        border: 1px solid #30363d;
       }
 
-      /* macOS Window - Kengaytirilgan animatsiya bilan */
-      .mac-window {
-        background: rgba(30, 30, 30, 0.7);
-        backdrop-filter: blur(40px) saturate(180%);
-        -webkit-backdrop-filter: blur(40px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        border-radius: 24px;
-        width: 600px;
-        padding: 45px;
-        box-shadow: 0 60px 120px rgba(0, 0, 0, 0.7);
-        animation: windowEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      .user-details h4 {
+        margin: 0;
+        font-size: 15px;
       }
 
-      @keyframes windowEnter {
-        from {
-          opacity: 0;
-          transform: scale(0.9) translateY(30px);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1) translateY(0);
-        }
+      .user-details span {
+        font-size: 12px;
+        color: #8b949e;
       }
 
-      .dots {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 35px;
-      }
-      .dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        transition: 0.3s;
-      }
-      .dot:hover {
-        transform: scale(1.2);
-      }
-      .close {
-        background: #ff5f57;
-      }
-      .min {
-        background: #febc2e;
-      }
-      .max {
-        background: #28c840;
-      }
-
-      /* Input - Fokus animatsiyasi */
-      .mac-input {
-        background: rgba(0, 0, 0, 0.3);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 14px;
-        padding: 18px 24px;
-        width: 100%;
-        font-size: 19px;
-        color: #fff;
-        outline: none;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      }
-
-      .mac-input:focus {
-        border-color: #007aff;
-        background: rgba(0, 0, 0, 0.45);
-        box-shadow: 0 0 25px rgba(0, 122, 255, 0.2);
-        transform: translateY(-2px);
-      }
-
-      /* Button - Pulsatsiya va Hover */
-      .mac-button {
-        background: #007aff;
-        color: #fff;
-        padding: 16px;
-        border-radius: 14px;
-        font-weight: 600;
-        width: 100%;
-        margin-top: 25px;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .mac-button:hover {
-        background: #006ce5;
-        box-shadow: 0 10px 25px rgba(0, 122, 255, 0.3);
-      }
-
-      .mac-button:active {
-        transform: scale(0.96);
-      }
-
-      /* Natija - "Bounce" va "Fade" animatsiyasi */
-      .result-node {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 14px 28px;
-        border-radius: 12px;
-        font-size: 22px;
-        font-weight: 600;
-        opacity: 0;
-        animation: springNode 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      }
-
-      @keyframes springNode {
-        from {
-          opacity: 0;
-          transform: scale(0.5) translateY(20px);
-          filter: blur(10px);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1) translateY(0);
-          filter: blur(0);
-        }
-      }
-
-      /* Background Loader animatsiyasi */
-      .loader-line {
-        height: 2px;
-        width: 0%;
-        background: #007aff;
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        transition: width 0.4s ease;
-        box-shadow: 0 0 10px #007aff;
+      .text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #8b949e;
       }
     </style>
   </head>
   <body>
-    <div class="mac-window">
-      <div class="dots">
-        <div class="dot close"></div>
-        <div class="dot min"></div>
-        <div class="dot max"></div>
-      </div>
-
-      <h2 class="text-2xl font-semibold mb-1">Motion Logic Pro</h2>
-      <p class="text-xs text-white/30 mb-10 tracking-widest uppercase">
-        Smooth Processing Engine
-      </p>
-
-      <div class="space-y-6 relative">
-        <input
-          type="text"
-          id="userInput"
-          class="mac-input"
-          placeholder="Sonlarni kiriting: 12, 40, 5, 100..."
-        />
-        <button onclick="runTransformation()" class="mac-button">
-          Process Dataset
-        </button>
-        <div id="loader" class="loader-line"></div>
-      </div>
-
-      <div
-        id="outputArea"
-        class="mt-12 flex flex-wrap gap-4 justify-center"
-      ></div>
+    <div class="header">
+      <h1>Foydalanuvchilar fikri (500 ta)</h1>
+      <p>Jami sharhlar soni: <span id="count">0</span></p>
     </div>
 
+    <div class="comments-grid" id="commentsContainer"></div>
+
     <script>
-      // Sening JS funksiyang
-      function processArray(numbers) {
-        let result = [];
-        for (let i = 0; i < numbers.length; i++) {
-          if (numbers[i] % 2 === 0) {
-            result.push(numbers[i] / 2);
-          }
-        }
+      const container = document.getElementById("commentsContainer");
+      const countSpan = document.getElementById("count");
+      const totalComments = 500;
 
-        // Console-ga chiqarish
-        console.log(
-          "%c[Imron Logic] Processing completed:",
-          "color: #007aff; font-weight: bold;",
-        );
-        console.log("Input:", numbers);
-        console.log("Output:", result);
+      const names = [
+        "Ali",
+        "Samir",
+        "Imron",
+        "Madina",
+        "Jasur",
+        "Omina",
+        "Laylo",
+        "Temur",
+        "Sardor",
+        "Zilola",
+      ];
+      const messages = [
+        "Loyiha juda zo'r chiqibdi, gap bo'lishi mumkin emas!",
+        "Dizayn daxshat, ayniqsa dark mode juda yoqdi.",
+        "Kodlari juda toza va tushunarli ekan, rahmat!",
+        "Mobil versiyasi ham juda qulay ishlangan.",
+        "Keyingi yangilanishlarni kutib qolamiz, omad!",
+        "Juda zamonaviy va minimalist ko'rinish.",
+        "Ishlaringizga baraka bersin, ajoyib natija!",
+        "Figma dizayniga 100% mos kelibdi.",
+      ];
 
-        return result;
+      let content = "";
+
+      for (let i = 1; i <= totalComments; i++) {
+        const randomName = names[Math.floor(Math.random() * names.length)];
+        const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+        const initial = randomName.charAt(0);
+
+        content += `
+                <div class="comment-card">
+                    <div class="user-info">
+                        <div class="avatar">${initial}</div>
+                        <div class="user-details">
+                            <h4>${randomName} #${i}</h4>
+                            <span>${Math.floor(Math.random() * 24)} soat oldin</span>
+                        </div>
+                    </div>
+                    <p class="text">${randomMsg}</p>
+                </div>
+            `;
       }
 
-      function runTransformation() {
-        const inputVal = document.getElementById("userInput").value;
-        if (!inputVal) return;
-
-        const loader = document.getElementById("loader");
-        loader.style.width = "100%";
-
-        setTimeout(() => {
-          const rawData = inputVal
-            .split(",")
-            .map((n) => parseInt(n.trim()))
-            .filter((n) => !isNaN(n));
-
-          const finalResult = processArray(rawData);
-          const container = document.getElementById("outputArea");
-
-          container.innerHTML = "";
-          loader.style.width = "0%";
-
-          if (finalResult.length === 0) {
-            container.innerHTML =
-              '<span class="text-white/20 italic text-xs animate-pulse">No even numbers found.</span>';
-            return;
-          }
-
-          // Har bir natija uchun alohida animatsiya vaqti
-          finalResult.forEach((num, index) => {
-            setTimeout(() => {
-              const el = document.createElement("div");
-              el.className = "result-node";
-              el.innerText = num;
-              container.appendChild(el);
-            }, index * 100);
-          });
-        }, 400); // Kichik delay animatsiya silliq chiqishi uchun
-      }
+      container.innerHTML = content;
+      countSpan.innerText = totalComments;
     </script>
   </body>
 </html>
